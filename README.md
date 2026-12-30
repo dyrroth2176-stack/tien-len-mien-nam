@@ -3,7 +3,7 @@
 Game bài Tiến Lên Miền Nam chạy trên web và cài được lên điện thoại như một ứng dụng (PWA).
 
 - **Đấu Máy:** chơi với 3 Bot, không cần mạng sau lần mở đầu tiên.
-- **Phòng Online:** 2–4 người, vào bằng mã 6 số hoặc link mời (WebRTC P2P qua PeerJS).
+- **Phòng Online:** 2–4 người, vào bằng mã 6 số hoặc link mời (WebRTC P2P qua PeerJS; mạng chặn nối thẳng thì đi vòng qua MQTT công cộng, xem `net.js`).
 - **Nhiều Tab:** thử nhiều người chơi trên cùng một máy.
 
 ## Cài lên điện thoại
