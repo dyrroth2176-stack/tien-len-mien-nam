@@ -30,6 +30,16 @@ if "viewport-fit" not in html:
 # Dùng bản PeerJS kèm trong repo thay vì tải từ CDN.
 html = html.replace("https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js", "vendor/peerjs.min.js")
 
+# Chờ lâu hơn cho mạng 4G, và báo lỗi nói rõ phải làm gì.
+html = html.replace(
+    "reject(new Error('Không tìm thấy phòng mã ' + this.roomCode)), 10000)",
+    "reject(new Error('Hai máy không nối được với nhau. Cả hai hãy thử dùng Wi-Fi rồi vào lại phòng.')), 25000)",
+)
+html = html.replace(
+    "'Không tìm thấy phòng mã ' + this.roomCode + '.'",
+    "'Chưa thấy phòng ' + this.roomCode + '. Nhờ chủ phòng mở lại game trên màn hình, rồi bấm Vào phòng lần nữa.'",
+)
+
 # Avatar do người khác gửi qua mạng, nên phải thoát HTML trước khi chèn vào trang.
 if "function escapeHtml(" in html:
     html = re.sub(r"\$\{(\w+\.avatar)\}", r"${escapeHtml(\1)}", html)
@@ -40,6 +50,7 @@ for name in COPY:
     for f in sorted(path.rglob("*")) if path.is_dir() else [path]:
         if f.is_file():
             digest.update(f.read_bytes())
+digest.update((ROOT / "net.js").read_bytes())
 version = digest.hexdigest()[:12]
 
 html = re.sub(r"<head[^>]*>", lambda m: m.group(0) + f'\n  <meta name="app-version" content="{version}" />', html, count=1, flags=re.I)
@@ -49,6 +60,8 @@ OUT.mkdir()
 for name in COPY:
     src = ROOT / name
     (shutil.copytree if src.is_dir() else shutil.copy)(src, OUT / name)
+peer = OUT / "vendor/peerjs.min.js"
+peer.write_text(peer.read_text(encoding="utf-8") + "\n" + (ROOT / "net.js").read_text(encoding="utf-8"), encoding="utf-8")
 (OUT / "index.html").write_text(html, encoding="utf-8")
 (OUT / "version.json").write_text(json.dumps({"version": version}))
 sw = (OUT / "sw.js").read_text(encoding="utf-8")
