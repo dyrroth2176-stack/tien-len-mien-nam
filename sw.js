@@ -4,6 +4,7 @@ const CACHE = PREFIX + '__VERSION__';
 const ASSETS = [
   './',
   'pwa.js',
+  'mobile.css',
   'manifest.webmanifest',
   'vendor/peerjs.min.js',
   'icons/icon-192.png',

@@ -30,6 +30,32 @@
     return el;
   }
 
+  // ---- Xếp bài vừa bề ngang màn hình ----
+  const hand = document.getElementById('myHand');
+  function fitHand() {
+    const n = hand.children.length;
+    if (n < 2) return;
+    const rail = hand.parentElement;
+    const cs = getComputedStyle(rail);
+    const avail = rail.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 8;
+    const w = hand.children[0].offsetWidth;
+    const wanted = parseFloat(hand.style.getPropertyValue('--hand-overlap')) || -26;
+    const fit = Math.min(wanted, Math.floor((avail - w) / (n - 1) - w));
+    if (w && fit !== wanted) hand.style.setProperty('--hand-overlap', fit + 'px');
+  }
+  if (hand) new MutationObserver(fitHand).observe(hand, { childList: true });
+
+  const pile = document.getElementById('playedPile');
+  function fitPile() {
+    const els = [...pile.children];
+    if (els.length < 5 || !els[0].offsetWidth) return;
+    const w = els[0].offsetWidth;
+    const step = Math.floor((pile.parentElement.clientWidth - 32 - w) / (els.length - 1));
+    const gap = parseFloat(getComputedStyle(els[1]).marginLeft);
+    els.slice(1).forEach((el) => { el.style.marginLeft = Math.min(gap, step - w) + 'px'; });
+  }
+  if (pile) new MutationObserver(fitPile).observe(pile, { childList: true });
+
   // ---- Nút cài đặt ----
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
@@ -46,7 +72,7 @@
     btn.textContent = '📲';
     const bar = document.querySelector('.top-actions');
     if (bar) {
-      btn.className = 'icon-btn';
+      btn.className = document.querySelector('.pill-btn') ? 'pill-btn' : 'icon-btn';
       bar.prepend(btn);
     } else {
       btn.style.cssText = 'position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9998;' +

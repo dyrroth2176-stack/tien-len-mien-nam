@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
-COPY = ["pwa.js", "sw.js", "manifest.webmanifest", "icons", "vendor"]
+COPY = ["pwa.js", "mobile.css", "sw.js", "manifest.webmanifest", "icons", "vendor"]
 
 html = (ROOT / "index.html").read_text(encoding="utf-8-sig")
 if not re.search(r"<head[^>]*>", html, re.I) or not re.search(r"</html>\s*$", html, re.I):
@@ -23,6 +23,16 @@ if 'src="pwa.js"' not in html:
     html = re.sub(r"</head>", lambda m: snippet + m.group(0), html, count=1, flags=re.I)
     if 'src="pwa.js"' not in html:
         sys.exit("index.html thiếu thẻ </head>. Bản cũ được giữ nguyên.")
+
+if "viewport-fit" not in html:
+    html = re.sub(r'(<meta name="viewport" content="[^"]*)"', r'\1, viewport-fit=cover"', html, count=1)
+
+# Dùng bản PeerJS kèm trong repo thay vì tải từ CDN.
+html = html.replace("https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js", "vendor/peerjs.min.js")
+
+# Avatar do người khác gửi qua mạng, nên phải thoát HTML trước khi chèn vào trang.
+if "function escapeHtml(" in html:
+    html = re.sub(r"\$\{(\w+\.avatar)\}", r"${escapeHtml(\1)}", html)
 
 digest = hashlib.sha256(html.encode())
 for name in COPY:

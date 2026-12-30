@@ -1,4 +1,4 @@
-# Tiến Lên Miền Nam
+# Tiến Lên Thú Cưng
 
 Game bài Tiến Lên Miền Nam chạy trên web và cài được lên điện thoại như một ứng dụng (PWA).
 
@@ -17,8 +17,7 @@ Game bài Tiến Lên Miền Nam chạy trên web và cài được lên điện
 2. Trong repo, bấm *Add file → Upload files*, thả file vào rồi *Commit changes*.
 3. Chờ khoảng 1–2 phút. Ứng dụng trên điện thoại sẽ báo có bản mới khi mở lại.
 
-Manifest, icon, chế độ ngoại tuyến và nút cài đặt được tự gắn vào file mới.
-Các chỉnh sửa giao diện nằm trong `index.html` thì không, nên hãy sửa tiếp từ `index.html` trong repo.
+Phần ứng dụng (`pwa.js`, `manifest`, icon) và phần sửa giao diện điện thoại (`mobile.css`) được tự gắn vào file mới.
 
 ## Cài đặt GitHub Pages (một lần)
 

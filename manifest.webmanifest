@@ -1,5 +1,5 @@
 {
-  "name": "Tiến Lên Miền Nam",
+  "name": "Tiến Lên Thú Cưng",
   "short_name": "Tiến Lên",
   "description": "Chơi bài Tiến Lên Miền Nam với bạn bè qua mã phòng hoặc đấu với Bot, chơi được cả khi không có mạng.",
   "lang": "vi",
@@ -7,8 +7,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#072719",
-  "theme_color": "#0e432c",
+  "background_color": "#ffe2ec",
+  "theme_color": "#ffe2ec",
   "categories": ["games", "entertainment"],
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

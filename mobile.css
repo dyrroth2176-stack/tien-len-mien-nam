@@ -1,0 +1,93 @@
+/* Sửa giao diện cho điện thoại. Tự gắn vào mọi index.html khi đăng, nên không cần chép vào file game. */
+html, body { overscroll-behavior: none; touch-action: manipulation; }
+body { -webkit-user-select: none; }
+input { -webkit-user-select: text; user-select: text; }
+body > .stage, body > .table-stage {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* Căn giữa nhưng vẫn cuộn được tới đầu khi nội dung cao hơn màn hình */
+body #nameGateView, body #lobbyView, body #waitingView { align-items: flex-start; }
+body .gate-card, body .lobby-shell, body .waiting-card { margin: auto; }
+
+@media (hover: none) {
+  body .hand-cards .card:hover:not(.selected) { transform: none; }
+}
+
+@media (max-width: 780px) {
+  body .hand-cards { padding: 0; }
+  /* Cột co được, để bàn chơi không rộng hơn màn hình nhỏ */
+  body .arena, body .felt-arena { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body .pool-banner { max-width: 100%; gap: 5px; padding: 5px 9px; font-size: 11.5px; white-space: nowrap; }
+  body .hand-rail { padding-top: 30px; }
+  /* iOS tự phóng to trang khi chữ trong ô nhập nhỏ hơn 16px */
+  body input:not([type="checkbox"]) { font-size: 16px; }
+}
+
+@media (max-width: 480px) {
+  body .top-bar { gap: 6px; }
+  body .top-actions { gap: 4px; }
+  body .icon-btn, body .pill-btn { padding: 0 7px; }
+  body .brand-emblem, body .brand-badge { display: none; }
+  body .room-pill { padding: 5px 8px; }
+  body .top-bar #roomModeTag { display: none; }
+  body .top-bar:has(#roomBadge[style*="inline-flex"]) .brand-title { display: none; }
+  body .self-hud-row .action-bar { width: 100%; flex-wrap: nowrap; }
+  body .action-bar .btn { flex: 1 1 auto; padding: 0 6px; white-space: nowrap; }
+}
+
+/* Điện thoại xoay ngang */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root:root { --card-w: 52px; --card-h: 74px; --card-radius: 8px; }
+  body .table-stage::after, body .table-watermark, body .card-back-fan,
+  body .brand-emblem, body .brand-badge, body .hero-cards-fan { display: none; }
+  body .top-bar { padding: 5px 14px 2px; }
+  body .icon-btn, body .pill-btn { height: 28px; }
+
+  body #nameGateView, body #lobbyView, body #waitingView { padding: 6px 16px 14px; }
+  body .gate-card { padding: 14px 20px; gap: 10px; }
+  body .gate-mascot { width: 48px; height: 48px; font-size: 28px; border-radius: 16px; }
+  body .avatar-picker { grid-template-columns: repeat(10, 1fr); gap: 5px; }
+  body .avatar-opt { height: 36px; font-size: 19px; }
+
+  body #gameView { padding: 0 10px 6px; }
+  body .arena, body .felt-arena {
+    grid-template-columns: 130px minmax(0, 1fr) 130px;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: "left top right" "left center right" "bottom bottom bottom";
+    gap: 2px;
+  }
+  body .felt-arena { padding: 10px 10px 4px; border-radius: 18px; }
+  body .seat-area { gap: 3px; }
+  body .seat-area.top { flex-direction: row; }
+  body .player-badge { min-width: 0; max-width: 130px; padding: 3px 7px; gap: 6px; border-radius: 10px; }
+  body .p-avatar { width: 24px; height: 24px; font-size: 13px; }
+  body .p-name { font-size: 11px; }
+  body .p-score { font-size: 10px; }
+  body .secret-label { display: none; }
+
+  body .center-table { min-height: 0; padding: 2px; gap: 2px; flex-flow: row wrap; }
+  body .played-pile { min-height: 0; flex-basis: 100%; }
+  body .center-table .table-card { width: 40px; height: 57px; }
+  body .center-table .table-card .card-corner.bottom, body .center-table .table-card .card-center { display: none; }
+  body .played-meta { margin-top: 2px; font-size: 11px; padding: 2px 10px; }
+  body .pool-banner { font-size: 11px; padding: 2px 10px; }
+  body .callout-banner { font-size: 15px; padding: 7px 14px; }
+
+  body .self-zone { gap: 0; padding-top: 0; }
+  body .self-hud-row { flex-wrap: nowrap; justify-content: space-between; gap: 6px; }
+  body .combo-preview { font-size: 11px; padding: 2px 9px; min-height: 24px; }
+  body .action-bar { flex-wrap: nowrap; gap: 5px; }
+  body .action-bar .btn { height: 32px; font-size: 12px; padding: 0 9px; white-space: nowrap; }
+  body .hand-rail { padding: 18px 4px 0; min-height: calc(var(--card-h) + 18px); }
+  body .hand-cards .card.selected { transform: translateY(-15px); }
+
+  body .card { padding: 3px 4px; }
+  body .card-rank { font-size: 13px; }
+  body .card-suit-sm { font-size: 10px; }
+  body .card-center { font-size: 20px; }
+  body .modal-card { padding: 12px 18px; gap: 8px; }
+  body .wheel-stage { width: 170px; height: 170px; }
+  body #wheelCanvas { width: 160px; height: 160px; }
+  body .wheel-hub { width: 34px; height: 34px; font-size: 15px; }
+}
