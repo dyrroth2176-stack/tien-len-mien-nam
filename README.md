@@ -1,4 +1,4 @@
-# Tiến Lên Thú Cưng
+# Tiến Lên Băng Nhỏ
 
 Game bài Tiến Lên Miền Nam chạy trên web và cài được lên điện thoại như một ứng dụng (PWA).
 
