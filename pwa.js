@@ -39,9 +39,9 @@
     const cs = getComputedStyle(rail);
     const avail = rail.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 8;
     const w = hand.children[0].offsetWidth;
-    const wanted = parseFloat(hand.style.getPropertyValue('--hand-overlap')) || -26;
-    const fit = Math.min(wanted, Math.floor((avail - w) / (n - 1) - w));
-    if (w && fit !== wanted) hand.style.setProperty('--hand-overlap', fit + 'px');
+    // Giãn bài hết mức có thể để nhìn rõ, nhưng không tràn màn hình
+    const fit = Math.min(-Math.round(w * 0.12), Math.floor((avail - w) / (n - 1) - w));
+    if (w) hand.style.setProperty('--hand-overlap', fit + 'px');
   }
   if (hand) new MutationObserver(fitHand).observe(hand, { childList: true });
 
@@ -55,6 +55,31 @@
     els.slice(1).forEach((el) => { el.style.marginLeft = Math.min(gap, step - w) + 'px'; });
   }
   if (pile) new MutationObserver(fitPile).observe(pile, { childList: true });
+
+  // ---- Nhắc xoay ngang khi vào bàn ----
+  const game = document.getElementById('gameView');
+  if (game) {
+    const rotate = document.createElement('div');
+    rotate.className = 'pwa-rotate';
+    rotate.innerHTML = '<div class="pic">📱</div><div>Xoay ngang điện thoại để chơi</div>' +
+      '<small>Nếu màn hình không xoay, hãy tắt khoá xoay trong cài đặt nhanh của máy.</small>' +
+      '<button class="go">Xoay ngang</button><button class="later">Vẫn chơi dọc</button>';
+    document.body.appendChild(rotate);
+    const go = rotate.querySelector('.go');
+    // iPhone không cho trang web tự xoay màn hình
+    if (!document.documentElement.requestFullscreen || !screen.orientation?.lock) go.style.display = 'none';
+    go.addEventListener('click', async () => {
+      try {
+        if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+        await screen.orientation.lock('landscape');
+      } catch (_) { go.style.display = 'none'; }
+    });
+    let keepPortrait = false;
+    const sync = () => rotate.classList.toggle('on', !keepPortrait && game.classList.contains('active'));
+    rotate.querySelector('.later').addEventListener('click', () => { keepPortrait = true; sync(); });
+    new MutationObserver(sync).observe(game, { attributes: true, attributeFilter: ['class'] });
+    sync();
+  }
 
   // ---- Nút cài đặt ----
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;

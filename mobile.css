@@ -36,58 +36,122 @@ body .gate-card, body .lobby-shell, body .waiting-card { margin: auto; }
   body .action-bar .btn { flex: 1 1 auto; padding: 0 6px; white-space: nowrap; }
 }
 
-/* Điện thoại xoay ngang */
+/* ===== Dễ nhìn: nền sáng, chữ đậm, bớt chi tiết ===== */
+[data-mode="light"][data-theme] {
+  --bg-1: #ffffff; --bg-2: #ffffff; --bg-3: color-mix(in srgb, var(--accent-2) 18%, #ffffff);
+  --table-1: color-mix(in srgb, var(--accent-2) 20%, #ffffff);
+  --table-2: color-mix(in srgb, var(--accent-2) 34%, #ffffff);
+  --panel-bg: #ffffff; --panel-solid: #ffffff;
+  --panel-soft: color-mix(in srgb, var(--accent-2) 14%, #ffffff);
+  --text-main: #1d1720; --text-muted: #4d434f;
+}
+:root:root { --card-red: #d9001b; --card-black: #0b0b0f; --card-bg: #ffffff; --card-border: #6f6672; }
+body .bg-scene, body .cute-feature-list, body .rules-strip, body .hero-cards-fan,
+body .mode-note, body .hello-sub { display: none; }
+body .top-bar:has(#btnLeaveRoom[style*="inline-flex"]) :is(#btnThemes, #btnDarkMode, #btnRules) { display: none; }
+body .btn:disabled { opacity: 0.55; }
+
+/* Lá bài: số và chất thật to ở góc trái, là phần luôn nhìn thấy khi xếp chồng */
+body .card { background: #ffffff; padding: 4px 5px; }
+body .card.heo { background: #fff6c9; border-color: #b98500; }
+body .card-corner { width: auto; align-items: flex-start; }
+body .card-corner.bottom { display: none; }
+body .card-rank { font-size: calc(var(--card-w) * 0.37); font-weight: 900; letter-spacing: -0.07em; }
+body .card-suit-sm { font-size: calc(var(--card-w) * 0.34); margin-top: 0; }
+body .card-center { align-items: flex-end; justify-content: flex-end; place-items: end; padding: 0 5px 3px; font-size: calc(var(--card-w) * 0.58); line-height: 1; opacity: 1; }
+body .card.heo .card-center::after { content: none; }
+body .hand-cards .card.selected { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent), 0 8px 16px rgba(0, 0, 0, 0.3); }
+
+/* Lời nhắc xoay ngang */
+.pwa-rotate {
+  position: fixed; inset: 0; z-index: 9000; display: none; flex-direction: column; align-items: center; justify-content: center;
+  gap: 16px; padding: 24px; text-align: center; background: #ffffff; color: #1d1720;
+  font: 700 18px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.pwa-rotate .pic { font-size: 64px; animation: pwaTurn 2.2s ease-in-out infinite; }
+.pwa-rotate small { font-size: 14px; font-weight: 400; color: #4d434f; max-width: 300px; }
+.pwa-rotate button { font: inherit; font-size: 16px; border: 0; border-radius: 14px; padding: 12px 24px; background: #1c9a63; color: #ffffff; }
+.pwa-rotate button.later { background: transparent; color: #4d434f; font-size: 14px; }
+@keyframes pwaTurn { 0%, 25% { transform: rotate(0); } 60%, 100% { transform: rotate(90deg); } }
+@media (orientation: portrait) and (pointer: coarse) { .pwa-rotate.on { display: flex; } }
+
+/* ===== Điện thoại xoay ngang ===== */
 @media (max-height: 500px) and (orientation: landscape) {
-  :root:root { --card-w: 52px; --card-h: 74px; --card-radius: 8px; }
+  :root:root { --card-h: clamp(78px, 27vh, 116px); --card-w: calc(var(--card-h) * 0.7); --card-radius: 8px; }
   body .table-stage::after, body .table-watermark, body .card-back-fan,
-  body .brand-emblem, body .brand-badge, body .hero-cards-fan { display: none; }
-  body .top-bar { padding: 5px 14px 2px; }
-  body .icon-btn, body .pill-btn { height: 28px; }
+  body .brand-emblem, body .brand-badge { display: none; }
+  body .top-bar { padding: 4px 14px 2px; pointer-events: none; }
+  body .top-bar > * { pointer-events: auto; }
+  body .top-bar:has(#roomBadge[style*="inline-flex"]) .brand-title, body #roomModeTag { display: none; }
+  body .icon-btn, body .pill-btn { height: 30px; box-shadow: none; }
+  body .top-actions .btn-text { display: none; }
+  body .room-pill { box-shadow: none; }
 
-  body #nameGateView, body #lobbyView, body #waitingView { padding: 6px 16px 14px; }
-  body .gate-card { padding: 14px 20px; gap: 10px; }
-  body .gate-mascot { width: 48px; height: 48px; font-size: 28px; border-radius: 16px; }
-  body .avatar-picker { grid-template-columns: repeat(10, 1fr); gap: 5px; }
-  body .avatar-opt { height: 36px; font-size: 19px; }
+  body #nameGateView, body #lobbyView, body #waitingView { padding: 4px 16px 10px; }
+  body .gate-card { padding: 12px 20px; gap: 9px; max-width: 560px; }
+  body .gate-mascot, body .gate-card p { display: none; }
+  body .gate-card h1 { font-size: 20px; }
+  body .avatar-picker { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; }
+  body .avatar-opt { height: 38px; font-size: 20px; }
+  body .lobby-shell { grid-template-columns: 1fr 1fr; padding: 14px 16px; gap: 16px; }
+  body .lobby-left { border-right: 1.5px dashed var(--panel-border); border-bottom: 0; padding: 0 14px 0 0; justify-content: flex-start; }
+  body .waiting-card { max-width: 760px; padding: 12px 16px; gap: 9px; }
+  body .waiting-sub { display: none; }
+  body .seat-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+  body .seat-slot { min-height: 0; padding: 5px 10px; }
 
-  body #gameView { padding: 0 10px 6px; }
+  body #gameView { padding: 0 8px 5px; }
   body .arena, body .felt-arena {
-    grid-template-columns: 130px minmax(0, 1fr) 130px;
-    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 124px minmax(0, 1fr) 124px;
+    grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-areas: "left top right" "left center right" "bottom bottom bottom";
-    gap: 2px;
+    gap: 1px;
   }
-  body .felt-arena { padding: 10px 10px 4px; border-radius: 18px; }
-  body .seat-area { gap: 3px; }
+  body .felt-arena { padding: 5px 8px 3px; border-radius: 16px; box-shadow: none; }
+  body .seat-area { gap: 4px; }
   body .seat-area.top { flex-direction: row; }
-  body .player-badge { min-width: 0; max-width: 130px; padding: 3px 7px; gap: 6px; border-radius: 10px; }
-  body .p-avatar { width: 24px; height: 24px; font-size: 13px; }
-  body .p-name { font-size: 11px; }
+  body .player-badge { min-width: 0; max-width: 124px; padding: 3px 7px; gap: 6px; border-radius: 10px; box-shadow: none; }
+  body .player-badge.active-turn { transform: none; box-shadow: 0 0 0 3px var(--accent); }
+  body .p-status-tag { top: auto; bottom: 3px; right: 5px; font-size: 9.5px; padding: 0 6px; box-shadow: none; }
+  body .p-avatar { width: 26px; height: 26px; font-size: 15px; }
+  body .p-name { font-size: 12px; }
   body .p-score { font-size: 10px; }
+  body .secret-stack { margin-top: 0; }
   body .secret-label { display: none; }
+  body .card-count-pill { font-size: 13px; }
 
-  body .center-table { min-height: 0; padding: 2px; gap: 2px; flex-flow: row wrap; }
-  body .played-pile { min-height: 0; flex-basis: 100%; }
-  body .center-table .table-card { width: 40px; height: 57px; }
-  body .center-table .table-card .card-corner.bottom, body .center-table .table-card .card-center { display: none; }
-  body .played-meta { margin-top: 2px; font-size: 11px; padding: 2px 10px; }
-  body .pool-banner { font-size: 11px; padding: 2px 10px; }
-  body .callout-banner { font-size: 15px; padding: 7px 14px; }
+  body .center-table { min-height: 0; padding: 0; gap: 3px; }
+  body .played-pile { min-height: 0; }
+  body .center-table .table-card { --card-w: 52px; width: 52px; height: 66px; margin-left: -16px; padding: 2px 4px; box-shadow: none; }
+  body .center-table .table-card:first-child { margin-left: 0; }
+  body .played-meta { margin-top: 0; font-size: 12px; padding: 1px 10px; }
+  /* Quỹ chung đưa lên thanh trên để nhường chỗ cho bài */
+  body .pool-banner { position: fixed; top: calc(4px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); font-size: 12px; padding: 3px 11px; box-shadow: none; }
+  body .callout-banner { font-size: 16px; padding: 7px 14px; }
 
   body .self-zone { gap: 0; padding-top: 0; }
-  body .self-hud-row { flex-wrap: nowrap; justify-content: space-between; gap: 6px; }
-  body .combo-preview { font-size: 11px; padding: 2px 9px; min-height: 24px; }
-  body .action-bar { flex-wrap: nowrap; gap: 5px; }
-  body .action-bar .btn { height: 32px; font-size: 12px; padding: 0 9px; white-space: nowrap; }
-  body .hand-rail { padding: 18px 4px 0; min-height: calc(var(--card-h) + 18px); }
-  body .hand-cards .card.selected { transform: translateY(-15px); }
+  body .self-hud-row { max-width: none; flex-wrap: nowrap; justify-content: space-between; gap: 6px; }
+  body .combo-preview { font-size: 12px; padding: 2px 10px; min-height: 26px; }
+  body .action-bar { flex-wrap: nowrap; gap: 6px; }
+  body .action-bar .btn { height: 34px; font-size: 13.5px; padding: 0 12px; white-space: nowrap; box-shadow: none; }
+  body .hand-rail { padding: 16px 2px 0; min-height: calc(var(--card-h) + 16px); }
+  body .hand-cards .card.selected { transform: translateY(-13px); }
 
-  body .card { padding: 3px 4px; }
-  body .card-rank { font-size: 13px; }
-  body .card-suit-sm { font-size: 10px; }
-  body .card-center { font-size: 20px; }
-  body .modal-card { padding: 12px 18px; gap: 8px; }
-  body .wheel-stage { width: 170px; height: 170px; }
+  body .modal-card { padding: 10px 18px; gap: 7px; max-width: 620px; max-height: 96vh; }
+  body .modal-card h2 { font-size: 18px; }
+  body .result-table td { padding: 4px 8px; }
+  body .tax-banner { padding: 8px 14px; font-size: 16px; }
+  body .event-log-box { padding: 5px 12px; }
+  body .wheel-stage { width: 170px; height: 170px; margin: 8px auto 0; }
   body #wheelCanvas { width: 160px; height: 160px; }
   body .wheel-hub { width: 34px; height: 34px; font-size: 15px; }
+}
+
+/* Máy rất thấp (iPhone SE, Safari còn hiện thanh công cụ) */
+@media (max-height: 345px) and (orientation: landscape) {
+  body .center-table .table-card { height: 48px; }
+  body .center-table .table-card .card-center { display: none; }
+  body .center-table .table-card .card-rank { font-size: 18px; }
+  body .center-table .table-card .card-suit-sm { font-size: 17px; }
+  body .center-table { gap: 1px; }
 }
