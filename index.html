@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi" data-mode="light" data-theme="cat-sakura">
 <head>
-  <meta name="app-version" content="98041ed957f0" />
+  <meta name="app-version" content="c51d64f62c22" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Tiến Lên Băng Nhỏ — Chơi Bài Chung Dễ Thương</title>
@@ -1348,7 +1348,7 @@
             } else {
               const conn = peer.connect(PEER_PREFIX + this.roomCode, { reliable: true });
               this.hostConn = conn;
-              const joinTimer = setTimeout(() => reject(new Error('Không tìm thấy phòng mã ' + this.roomCode)), 10000);
+              const joinTimer = setTimeout(() => reject(new Error('Hai máy không nối được với nhau. Cả hai hãy thử dùng Wi-Fi rồi vào lại phòng.')), 25000);
               conn.on('open', () => { clearTimeout(joinTimer); resolve(); });
               conn.on('data', (data) => { if (!this.closed) this.onClientReceive(data); });
               conn.on('close', () => { if (!this.closed) this.onPeerDrop('HOST'); });
@@ -1359,7 +1359,7 @@
             clearTimeout(timeout);
             let msg = 'Lỗi kết nối P2P: ' + (err.type || err.message);
             if (err.type === 'unavailable-id') msg = 'Mã phòng đang được dùng, hãy bấm tạo lại nhé.';
-            if (err.type === 'peer-unavailable') msg = 'Không tìm thấy phòng mã ' + this.roomCode + '.';
+            if (err.type === 'peer-unavailable') msg = 'Chưa thấy phòng ' + this.roomCode + '. Nhờ chủ phòng mở lại game trên màn hình, rồi bấm Vào phòng lần nữa.';
             reject(new Error(msg));
           });
         });
