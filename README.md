@@ -21,7 +21,7 @@ Phần ứng dụng (`pwa.js`, `manifest`, icon) và phần sửa giao diện đ
 
 ## Cài đặt GitHub Pages (một lần)
 
-Settings → Pages → Source: **GitHub Actions**.
+Settings → Pages → Source: **Deploy from a branch** → `gh-pages` / `(root)`.
 
 ## Phát triển
 

@@ -1,27 +1,30 @@
-name: Đăng lên GitHub Pages
+name: Đóng gói và đăng game
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 concurrency:
-  group: pages
+  group: build-site
   cancel-in-progress: false
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-22.04
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/build.py
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      # GitHub Pages đăng từ nhánh gh-pages
+      - name: Đẩy bản đóng gói sang gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --depth 1 origin gh-pages
+          git worktree add ../site FETCH_HEAD
+          rsync -a --delete --exclude .git _site/ ../site/
+          cd ../site
+          touch .nojekyll
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "Đăng bản từ $GITHUB_SHA"
+          git push origin HEAD:gh-pages
