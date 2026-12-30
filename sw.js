@@ -1,6 +1,6 @@
 // tools/build.py điền số phiên bản. index.html luôn được lấy mới khi có mạng.
 const PREFIX = 'tlmn-';
-const CACHE = PREFIX + 'c51d64f62c22';
+const CACHE = PREFIX + '8d63c8796a5d';
 const ASSETS = [
   './',
   'pwa.js',
